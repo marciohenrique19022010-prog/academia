@@ -1,0 +1,236 @@
+.pessoas__topo {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--espaco-4);
+}
+
+.pessoas__botao-topo {
+  width: auto;
+  padding: 0 var(--espaco-4);
+  font-size: 14px;
+}
+
+.pessoas__filtros {
+  display: flex;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pessoas__filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.pessoas__filtro {
+  flex: 1;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pessoas__filtro--ativo {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--fundo);
+}
+
+.pessoas__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  min-height: 64px;
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  text-align: left;
+  width: 100%;
+}
+
+.pessoa:hover {
+  border-color: var(--texto-secundario);
+}
+
+.pessoa__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pessoa__nome {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pessoa__email {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  overflow-wrap: anywhere;
+}
+
+.pessoa__etiquetas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--espaco-1);
+  flex-shrink: 0;
+}
+
+.pessoa--inativa .pessoa__nome {
+  color: var(--texto-secundario);
+}
+
+.etiqueta {
+  padding: 2px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.etiqueta--ativa {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.etiqueta--inativa {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.pessoas__form,
+.pessoas__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+}
+
+.pessoas__campo-senha {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.pessoas__campo-senha .campo__controle {
+  flex: 1;
+  min-width: 0;
+}
+
+.pessoas__olho {
+  flex-shrink: 0;
+  min-width: 78px;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pessoas__olho:hover {
+  color: var(--texto);
+  border-color: var(--texto-secundario);
+}
+
+.pessoas__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.pessoas__linha-acoes {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.pessoas__linha-acoes > * {
+  flex: 1;
+}
+
+.pessoas__aviso {
+  padding: var(--espaco-3);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 14px;
+}
+
+.pessoas__aviso--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.pessoas__aviso--sucesso {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.pessoas__dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.pessoas__dados strong {
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+}
+
+.pessoas__titulo-bloco {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pessoas__dica {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.pessoas__voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--altura-toque);
+  margin-bottom: var(--espaco-2);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pessoas__voltar:hover {
+  color: var(--texto);
+}

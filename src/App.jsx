@@ -7,6 +7,8 @@ import Conta from './pages/Conta'
 import Entrar from './pages/Entrar'
 import EsqueciSenha from './pages/EsqueciSenha'
 import PaginaSimples from './pages/PaginaSimples'
+import PessoaDetalhe from './pages/PessoaDetalhe'
+import Pessoas from './pages/Pessoas'
 import RedefinirSenha from './pages/RedefinirSenha'
 import { AuthProvider, useAuth } from './lib/auth'
 import { INICIO_POR_PERFIL } from './lib/sessao'
@@ -60,7 +62,8 @@ function Rotas() {
       <Route element={<RotaProtegida papel="admin" />}>
         <Route path="/admin" element={<LayoutApp perfil="admin" />}>
           <Route index element={<PaginaSimples titulo="Painel" />} />
-          <Route path="pessoas" element={<PaginaSimples titulo="Pessoas" />} />
+          <Route path="pessoas" element={<Pessoas />} />
+          <Route path="pessoas/:id" element={<PessoaDetalhe />} />
           <Route path="planos" element={<PaginaSimples titulo="Planos" />} />
           <Route
             path="mensalidades"
