@@ -1,0 +1,30 @@
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: var(--espaco-5) 0 var(--espaco-4);
+}
+
+.cabecalho__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.cabecalho__subtitulo {
+  margin-top: var(--espaco-1);
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  flex-shrink: 0;
+}

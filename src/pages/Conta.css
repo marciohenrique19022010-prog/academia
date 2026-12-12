@@ -1,0 +1,33 @@
+.conta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+}
+
+.conta__dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin: 0;
+}
+
+.conta__linha {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.conta__rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.conta__valor {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}

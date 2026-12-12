@@ -1,0 +1,36 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  width: 100%;
+}
+
+.campo__rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.campo__controle {
+  width: 100%;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  color: var(--texto);
+}
+
+.campo__controle::placeholder {
+  color: var(--texto-secundario);
+}
+
+.campo__controle--erro,
+.campo__controle--erro:focus-visible {
+  border-color: var(--erro);
+}
+
+.campo__erro {
+  font-size: 13px;
+  color: var(--erro);
+}

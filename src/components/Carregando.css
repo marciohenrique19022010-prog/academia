@@ -1,0 +1,30 @@
+.carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6) var(--espaco-4);
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.carregando__giro {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--borda);
+  border-top-color: var(--texto);
+  border-radius: 50%;
+  animation: carregando-giro 0.8s linear infinite;
+}
+
+@keyframes carregando-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carregando__giro {
+    animation-duration: 2s;
+  }
+}
