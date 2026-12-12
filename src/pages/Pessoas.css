@@ -218,6 +218,76 @@
   color: var(--texto-secundario);
 }
 
+.pessoas__subtitulo-bloco {
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.pessoas__historico {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding-top: var(--espaco-3);
+  border-top: 1px solid var(--borda);
+}
+
+.pessoas__lista-simples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.historico-matricula {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 14px;
+}
+
+.historico-matricula__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.historico-matricula__datas {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.pessoas__situacao {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.pessoas__situacao--ativa {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.pessoas__situacao--cancelada {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
 .pessoas__voltar {
   display: inline-flex;
   align-items: center;

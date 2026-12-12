@@ -31,3 +31,46 @@
   font-size: 15px;
   overflow-wrap: anywhere;
 }
+
+.conta__titulo-bloco {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.conta__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.conta__dica {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.conta__area {
+  min-height: 96px;
+  padding: var(--espaco-3);
+  resize: vertical;
+}
+
+.conta__aviso {
+  padding: var(--espaco-3);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 14px;
+}
+
+.conta__aviso--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.conta__aviso--sucesso {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}

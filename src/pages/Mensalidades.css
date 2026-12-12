@@ -1,0 +1,259 @@
+.mensalidades__mes {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-4);
+}
+
+.mensalidades__seta {
+  flex-shrink: 0;
+  width: var(--altura-toque);
+  min-height: var(--altura-toque);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 16px;
+}
+
+.mensalidades__seta:hover {
+  color: var(--texto);
+  border-color: var(--texto-secundario);
+}
+
+.mensalidades__campo-mes {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.mensalidades__resumo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+}
+
+.mensalidades__resumo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mensalidades__resumo-item:nth-child(3) {
+  grid-column: 1 / -1;
+  padding-top: var(--espaco-3);
+  border-top: 1px solid var(--borda);
+}
+
+.mensalidades__resumo-rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.mensalidades__resumo-valor {
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mensalidades__resumo-valor--erro {
+  color: var(--erro);
+}
+
+.mensalidades__resumo-nota {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.mensalidades__filtros {
+  display: flex;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mensalidades__filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.mensalidades__filtro {
+  flex: 1;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mensalidades__filtro--ativo {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--fundo);
+}
+
+.mensalidades__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.mensalidade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  text-align: left;
+}
+
+.mensalidade:hover {
+  border-color: var(--texto-secundario);
+}
+
+.mensalidade__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mensalidade__nome {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mensalidade__detalhe {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.mensalidade__etiqueta {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--texto-secundario);
+}
+
+.mensalidade__etiqueta--paga {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.mensalidade__etiqueta--atrasada {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.mensalidade__etiqueta--pendente,
+.mensalidade__etiqueta--cancelada {
+  border-color: var(--borda);
+  color: var(--texto-secundario);
+}
+
+.mensalidades__bloco,
+.mensalidades__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+}
+
+.mensalidades__dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.mensalidades__dados strong {
+  font-weight: 600;
+}
+
+.mensalidades__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.mensalidades__linha-acoes {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.mensalidades__aviso {
+  padding: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 14px;
+}
+
+.mensalidades__bloco .mensalidades__aviso {
+  margin-bottom: 0;
+}
+
+.mensalidades__aviso--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.mensalidades__aviso--sucesso {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.mensalidades__dica {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.mensalidades__voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--altura-toque);
+  margin-bottom: var(--espaco-2);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mensalidades__voltar:hover {
+  color: var(--texto);
+}

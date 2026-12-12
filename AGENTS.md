@@ -12,6 +12,8 @@ React + Vite (JavaScript), React Router, Supabase (Postgres, Auth, Storage), vit
 - Nunca coloque chaves secretas no código do site. Só VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY, em .env.local (que não vai para o GitHub). A service role key nunca entra no site.
 - Toda tabela do Supabase tem RLS ativado. Aluno acessa só os próprios dados.
 - Faça uma funcionalidade por vez, sem mexer em arquivos não relacionados.
+- Valores sempre em reais (R$ 1.234,56). Datas no formato dd/mm/aaaa.
+- Colunas de data no banco são do tipo date (sem fuso) e "hoje" é calculado no fuso America/Sao_Paulo.
 - Organização: componentes em src/components, páginas em src/pages, acesso a dados em src/lib.
 - Depois de cada mudança, rode npm run build e corrija os erros. No final, liste os arquivos alterados.
 

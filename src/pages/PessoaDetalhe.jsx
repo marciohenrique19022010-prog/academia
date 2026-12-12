@@ -18,6 +18,16 @@ import {
   situacaoPessoa,
   definirAtivo,
 } from '../lib/pessoas'
+import {
+  diaDoMes,
+  formatarData,
+  formatarReais,
+  hoje,
+  somarDias,
+  valorParaCampo,
+} from '../lib/formato'
+import { cancelarMatricula, criarMatricula, listarMatriculasDoAluno } from '../lib/matriculas'
+import { listarPlanos } from '../lib/planos'
 import './Pessoas.css'
 
 export default function PessoaDetalhe() {
@@ -43,6 +53,17 @@ export default function PessoaDetalhe() {
   const [mostrarSenha, setMostrarSenha] = useState(true)
   const [salvandoSenha, setSalvandoSenha] = useState(false)
 
+  // Matrículas do aluno
+  const [matriculas, setMatriculas] = useState([])
+  const [planos, setPlanos] = useState([])
+  const [carregandoMatriculas, setCarregandoMatriculas] = useState(false)
+  const [erroMatriculas, setErroMatriculas] = useState('')
+  const [formMatricula, setFormMatricula] = useState(null)
+  const [salvandoMatricula, setSalvandoMatricula] = useState(false)
+  const [erroMatricula, setErroMatricula] = useState('')
+  const [confirmandoCancelamento, setConfirmandoCancelamento] = useState(false)
+  const [cancelando, setCancelando] = useState(false)
+
   const carregar = useCallback(async () => {
     setCarregando(true)
     const { dados, erro: falhou } = await buscarPessoa(id)
@@ -63,6 +84,32 @@ export default function PessoaDetalhe() {
   useEffect(() => {
     carregar()
   }, [carregar])
+
+  const carregarMatriculas = useCallback(async () => {
+    setCarregandoMatriculas(true)
+    setErroMatriculas('')
+
+    const [respostaMatriculas, respostaPlanos] = await Promise.all([
+      listarMatriculasDoAluno(id),
+      listarPlanos(),
+    ])
+
+    if (respostaMatriculas.erro) {
+      setErroMatriculas(respostaMatriculas.erro)
+      setMatriculas([])
+    } else {
+      setMatriculas(respostaMatriculas.dados)
+    }
+
+    setPlanos(respostaPlanos.erro ? [] : respostaPlanos.dados.filter((plano) => plano.ativo))
+    setCarregandoMatriculas(false)
+  }, [id])
+
+  const eAluno = pessoa?.papel === 'aluno'
+
+  useEffect(() => {
+    if (eAluno) carregarMatriculas()
+  }, [eAluno, carregarMatriculas])
 
   function limparMensagens() {
     setAviso('')
@@ -130,6 +177,76 @@ export default function PessoaDetalhe() {
         ? 'Senha copiada.'
         : 'Não foi possível copiar. Selecione a senha e copie.',
     )
+  }
+
+  const matriculaAtual = matriculas.find((item) => item.status === 'ativa') || null
+  const planoDaMatriculaAtual =
+    matriculaAtual && planos.find((plano) => plano.id === matriculaAtual.plano_id)
+
+  function abrirFormulario(inicio) {
+    const plano = planoDaMatriculaAtual || planos[0]
+    const dataInicio = inicio || hoje()
+
+    setErroMatricula('')
+    setFormMatricula({
+      planoId: plano?.id || '',
+      inicio: dataInicio,
+      valor: plano ? valorParaCampo(plano.valor) : '',
+      diaVencimento: String(diaDoMes(dataInicio)),
+    })
+  }
+
+  function trocarPlano(planoId) {
+    const plano = planos.find((item) => item.id === planoId)
+
+    setFormMatricula((atual) => ({
+      ...atual,
+      planoId,
+      valor: plano ? valorParaCampo(plano.valor) : atual.valor,
+    }))
+  }
+
+  async function salvarMatricula(evento) {
+    evento.preventDefault()
+    setErroMatricula('')
+    setSalvandoMatricula(true)
+
+    const resposta = await criarMatricula({
+      alunoId: id,
+      planoId: formMatricula.planoId,
+      inicio: formMatricula.inicio,
+      valor: formMatricula.valor,
+      diaVencimento: formMatricula.diaVencimento,
+    })
+
+    setSalvandoMatricula(false)
+
+    if (resposta.erro) {
+      setErroMatricula(resposta.erro)
+      return
+    }
+
+    setFormMatricula(null)
+    setAviso('Matrícula criada.')
+    carregarMatriculas()
+  }
+
+  async function cancelarMatriculaAtual() {
+    setErro('')
+    setCancelando(true)
+
+    const resposta = await cancelarMatricula(matriculaAtual.id)
+
+    setCancelando(false)
+    setConfirmandoCancelamento(false)
+
+    if (resposta.erro) {
+      setErro(resposta.erro)
+      return
+    }
+
+    setAviso('Matrícula cancelada.')
+    carregarMatriculas()
   }
 
   const souEu = Boolean(perfilLogado && pessoa && perfilLogado.id === pessoa.id)
@@ -217,6 +334,232 @@ export default function PessoaDetalhe() {
               </Botao>
             </form>
           </Cartao>
+
+          {eAluno ? (
+            <Cartao className="pessoas__bloco">
+              <h2 className="pessoas__titulo-bloco">Matrícula</h2>
+
+              {erroMatriculas ? (
+                <>
+                  <p className="pessoas__aviso pessoas__aviso--erro" role="alert">
+                    {erroMatriculas}
+                  </p>
+                  <Botao variante="secundario" onClick={carregarMatriculas}>
+                    Tentar de novo
+                  </Botao>
+                </>
+              ) : null}
+
+              {carregandoMatriculas ? <Carregando texto="Carregando matrículas…" /> : null}
+
+              {!carregandoMatriculas && !erroMatriculas ? (
+                <>
+                  {matriculaAtual ? (
+                    <div className="pessoas__dados">
+                      <span>
+                        <strong>Plano:</strong>{' '}
+                        {matriculaAtual.plano?.nome || 'Plano removido'}
+                      </span>
+                      <span>
+                        <strong>Início:</strong> {formatarData(matriculaAtual.inicio)}
+                      </span>
+                      <span>
+                        <strong>Fim:</strong> {formatarData(matriculaAtual.fim)}
+                      </span>
+                      <span>
+                        <strong>Situação:</strong>{' '}
+                        {matriculaAtual.status === 'ativa' ? 'Ativa' : 'Vencida'}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="pessoas__dica">
+                      Este aluno não tem matrícula ativa. Crie uma nova matrícula para
+                      gerar as mensalidades.
+                    </p>
+                  )}
+
+                  {!formMatricula ? (
+                    <div className="pessoas__linha-acoes">
+                      {matriculaAtual ? (
+                        <Botao
+                          variante="secundario"
+                          onClick={() => abrirFormulario(somarDias(matriculaAtual.fim, 1))}
+                        >
+                          Renovar
+                        </Botao>
+                      ) : null}
+                      <Botao onClick={() => abrirFormulario(null)}>
+                        Nova matrícula
+                      </Botao>
+                    </div>
+                  ) : null}
+
+                  {matriculaAtual && !formMatricula ? (
+                    <>
+                      {confirmandoCancelamento ? (
+                        <>
+                          <p className="pessoas__dica">
+                            Cancelar a matrícula atual de {pessoa.nome}? As mensalidades
+                            pendentes também são canceladas. As pagas não mudam.
+                          </p>
+                          <div className="pessoas__linha-acoes">
+                            <Botao onClick={cancelarMatriculaAtual} disabled={cancelando}>
+                              {cancelando ? 'Salvando…' : 'Sim, cancelar'}
+                            </Botao>
+                            <Botao
+                              variante="secundario"
+                              onClick={() => setConfirmandoCancelamento(false)}
+                              disabled={cancelando}
+                            >
+                              Voltar
+                            </Botao>
+                          </div>
+                        </>
+                      ) : (
+                        <Botao
+                          variante="fantasma"
+                          onClick={() => {
+                            limparMensagens()
+                            setConfirmandoCancelamento(true)
+                          }}
+                        >
+                          Cancelar matrícula
+                        </Botao>
+                      )}
+                    </>
+                  ) : null}
+
+                  {formMatricula ? (
+                    <form className="pessoas__form" onSubmit={salvarMatricula} noValidate>
+                      <h3 className="pessoas__subtitulo-bloco">
+                        {matriculaAtual ? 'Renovação' : 'Nova matrícula'}
+                      </h3>
+
+                      {planos.length === 0 ? (
+                        <p className="pessoas__aviso pessoas__aviso--erro">
+                          Nenhum plano ativo. Crie ou reative um plano em Planos.
+                        </p>
+                      ) : (
+                        <Campo rotulo="Plano">
+                          <select
+                            className="campo__controle"
+                            value={formMatricula.planoId}
+                            onChange={(evento) => trocarPlano(evento.target.value)}
+                          >
+                            {planos.map((plano) => (
+                              <option key={plano.id} value={plano.id}>
+                                {plano.nome} · {formatarReais(plano.valor)} ·{' '}
+                                {plano.duracao_meses}{' '}
+                                {plano.duracao_meses === 1 ? 'mês' : 'meses'}
+                              </option>
+                            ))}
+                          </select>
+                        </Campo>
+                      )}
+
+                      <Campo
+                        rotulo="Data de início"
+                        type="date"
+                        value={formMatricula.inicio}
+                        onChange={(evento) =>
+                          setFormMatricula((atual) => ({
+                            ...atual,
+                            inicio: evento.target.value,
+                          }))
+                        }
+                        required
+                      />
+
+                      <Campo
+                        rotulo="Valor mensal (R$)"
+                        type="text"
+                        inputMode="decimal"
+                        value={formMatricula.valor}
+                        onChange={(evento) =>
+                          setFormMatricula((atual) => ({
+                            ...atual,
+                            valor: evento.target.value,
+                          }))
+                        }
+                        required
+                      />
+
+                      <Campo rotulo="Dia de vencimento">
+                        <input
+                          className="campo__controle"
+                          type="number"
+                          inputMode="numeric"
+                          min="1"
+                          max="31"
+                          value={formMatricula.diaVencimento}
+                          onChange={(evento) =>
+                            setFormMatricula((atual) => ({
+                              ...atual,
+                              diaVencimento: evento.target.value,
+                            }))
+                          }
+                          required
+                        />
+                      </Campo>
+
+                      <p className="pessoas__dica">
+                        O sistema cria uma mensalidade por mês de duração do plano.
+                      </p>
+
+                      {erroMatricula ? (
+                        <p className="pessoas__aviso pessoas__aviso--erro" role="alert">
+                          {erroMatricula}
+                        </p>
+                      ) : null}
+
+                      <div className="pessoas__linha-acoes">
+                        <Botao type="submit" disabled={salvandoMatricula}>
+                          {salvandoMatricula ? 'Salvando…' : 'Salvar matrícula'}
+                        </Botao>
+                        <Botao
+                          variante="secundario"
+                          onClick={() => {
+                            setFormMatricula(null)
+                            setErroMatricula('')
+                          }}
+                          disabled={salvandoMatricula}
+                        >
+                          Cancelar
+                        </Botao>
+                      </div>
+                    </form>
+                  ) : null}
+
+                  {matriculas.length > 0 ? (
+                    <div className="pessoas__historico">
+                      <h3 className="pessoas__subtitulo-bloco">Histórico</h3>
+                      <ul className="pessoas__lista-simples">
+                        {matriculas.map((item) => (
+                          <li key={item.id} className="historico-matricula">
+                            <span className="historico-matricula__texto">
+                              <span>{item.plano?.nome || 'Plano removido'}</span>
+                              <span className="historico-matricula__datas">
+                                {formatarData(item.inicio)} a {formatarData(item.fim)}
+                              </span>
+                            </span>
+                            <span
+                              className={`pessoas__situacao pessoas__situacao--${item.status}`}
+                            >
+                              {item.status === 'ativa'
+                                ? 'Ativa'
+                                : item.status === 'cancelada'
+                                  ? 'Cancelada'
+                                  : 'Vencida'}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </>
+              ) : null}
+            </Cartao>
+          ) : null}
 
           <Cartao className="pessoas__bloco">
             <h2 className="pessoas__titulo-bloco">Situação</h2>

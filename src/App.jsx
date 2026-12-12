@@ -6,9 +6,11 @@ import ConfigFaltando from './pages/ConfigFaltando'
 import Conta from './pages/Conta'
 import Entrar from './pages/Entrar'
 import EsqueciSenha from './pages/EsqueciSenha'
+import Mensalidades from './pages/Mensalidades'
 import PaginaSimples from './pages/PaginaSimples'
 import PessoaDetalhe from './pages/PessoaDetalhe'
 import Pessoas from './pages/Pessoas'
+import Planos from './pages/Planos'
 import RedefinirSenha from './pages/RedefinirSenha'
 import { AuthProvider, useAuth } from './lib/auth'
 import { INICIO_POR_PERFIL } from './lib/sessao'
@@ -64,11 +66,8 @@ function Rotas() {
           <Route index element={<PaginaSimples titulo="Painel" />} />
           <Route path="pessoas" element={<Pessoas />} />
           <Route path="pessoas/:id" element={<PessoaDetalhe />} />
-          <Route path="planos" element={<PaginaSimples titulo="Planos" />} />
-          <Route
-            path="mensalidades"
-            element={<PaginaSimples titulo="Mensalidades" />}
-          />
+          <Route path="planos" element={<Planos />} />
+          <Route path="mensalidades" element={<Mensalidades />} />
           <Route path="conta" element={<Conta />} />
         </Route>
       </Route>
