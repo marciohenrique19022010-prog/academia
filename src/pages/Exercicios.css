@@ -1,0 +1,340 @@
+.exercicios__botao-topo {
+  width: auto;
+  padding: 0 var(--espaco-4);
+  font-size: 14px;
+}
+
+.exercicios__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+}
+
+.exercicios__bloco .exercicios__aviso {
+  margin-bottom: 0;
+}
+
+.exercicios__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-3);
+}
+
+.campo.exercicios__bloco {
+  margin-bottom: var(--espaco-3);
+}
+
+.exercicios__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+
+.exercicios__filtro {
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-4);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exercicios__filtro--ativo {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--fundo);
+}
+
+.exercicios__limpar {
+  min-height: var(--altura-toque);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.exercicios__total {
+  margin-bottom: var(--espaco-3);
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.exercicios__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-3);
+}
+
+.exercicio {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--espaco-3);
+  overflow: hidden;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  text-align: left;
+}
+
+.exercicio:hover {
+  border-color: var(--texto-secundario);
+}
+
+.exercicio__midia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #0b0c0e;
+  border-bottom: 1px solid var(--borda);
+  overflow: hidden;
+}
+
+.exercicio__midia--grande {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+}
+
+.exercicio__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.exercicio__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: invert(1);
+  opacity: 0.35;
+}
+
+.exercicio__midia--grande .exercicio__logo {
+  width: 96px;
+  height: 96px;
+}
+
+.exercicio__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3) var(--espaco-3) 0;
+  min-width: 0;
+}
+
+.exercicio__nome {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.exercicio__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+}
+
+.exercicio__etiqueta {
+  padding: 1px 8px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.exercicio__etiqueta--forte {
+  font-size: 12px;
+  padding: 3px 10px;
+  color: var(--texto);
+}
+
+.exercicios__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.exercicios__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.exercicios__dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+}
+
+.exercicios__dado {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exercicios__dado dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.exercicios__dado dd {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.exercicios__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.exercicios__subtitulo {
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.exercicios__instrucao {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exercicios__video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0c0e;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+}
+
+.exercicios__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.exercicios__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.exercicios__area {
+  min-height: 120px;
+  padding: var(--espaco-3);
+  resize: vertical;
+}
+
+.exercicios__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.exercicios__chip {
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exercicios__chip--ativo {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--fundo);
+}
+
+.exercicios__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-4);
+}
+
+.exercicios__bloco .exercicios__acoes {
+  margin-bottom: 0;
+}
+
+.exercicios__aviso {
+  padding: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+  font-size: 14px;
+}
+
+.exercicios__aviso--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.exercicios__aviso--sucesso {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.exercicios__dica {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.exercicios__voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--altura-toque);
+  margin-bottom: var(--espaco-2);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.exercicios__voltar:hover {
+  color: var(--texto);
+}
+
+@media (min-width: 430px) {
+  .exercicio__nome {
+    font-size: 15px;
+  }
+}

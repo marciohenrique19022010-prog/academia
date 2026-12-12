@@ -6,6 +6,7 @@ import Campo from '../components/Campo'
 import Cartao from '../components/Cartao'
 import { lerConfigAcademia, salvarConfigAcademia } from '../lib/academia'
 import { useAuth } from '../lib/auth'
+import { importarBibliotecaInicial } from '../lib/exercicios'
 import { NOME_POR_PERFIL } from '../lib/sessao'
 import './Conta.css'
 
@@ -23,6 +24,11 @@ export default function Conta() {
   const [erroConfig, setErroConfig] = useState('')
   const [avisoConfig, setAvisoConfig] = useState('')
   const [salvandoConfig, setSalvandoConfig] = useState(false)
+
+  const [importando, setImportando] = useState(false)
+  const [progressoImport, setProgressoImport] = useState(null)
+  const [erroImport, setErroImport] = useState('')
+  const [avisoImport, setAvisoImport] = useState('')
 
   useEffect(() => {
     if (!eAdmin) return
@@ -78,6 +84,27 @@ export default function Conta() {
     }
 
     setAvisoConfig('Dados da academia salvos.')
+  }
+
+  async function importarBiblioteca() {
+    setErroImport('')
+    setAvisoImport('')
+    setProgressoImport(null)
+    setImportando(true)
+
+    const resposta = await importarBibliotecaInicial(setProgressoImport)
+
+    setImportando(false)
+
+    if (resposta.erro) {
+      setErroImport(resposta.erro)
+      return
+    }
+
+    setProgressoImport({ feitos: resposta.feitos, total: resposta.total })
+    setAvisoImport(
+      `Biblioteca importada: ${resposta.feitos} de ${resposta.total} exercícios.`,
+    )
   }
 
   return (
@@ -176,6 +203,39 @@ export default function Conta() {
               </Botao>
             </form>
           )}
+        </Cartao>
+      ) : null}
+
+      {eAdmin ? (
+        <Cartao className="conta">
+          <h2 className="conta__titulo-bloco">Biblioteca de exercícios</h2>
+          <p className="conta__dica">
+            Grava a biblioteca inicial em português no banco, em lotes de 100. Pode
+            rodar de novo: nada é duplicado.
+          </p>
+
+          {importando && progressoImport ? (
+            <p className="conta__dica" role="status">
+              Importando {progressoImport.feitos} de {progressoImport.total}{' '}
+              exercícios…
+            </p>
+          ) : null}
+
+          {erroImport ? (
+            <p className="conta__aviso conta__aviso--erro" role="alert">
+              {erroImport}
+            </p>
+          ) : null}
+
+          {avisoImport ? (
+            <p className="conta__aviso conta__aviso--sucesso" role="status">
+              {avisoImport}
+            </p>
+          ) : null}
+
+          <Botao onClick={importarBiblioteca} disabled={importando}>
+            {importando ? 'Importando…' : 'Importar biblioteca inicial'}
+          </Botao>
         </Cartao>
       ) : null}
 

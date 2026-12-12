@@ -1,0 +1,50 @@
+{
+  "musculos": {
+    "abdominals": "abdômen",
+    "abductors": "abdutores",
+    "adductors": "adutores",
+    "biceps": "bíceps",
+    "calves": "panturrilhas",
+    "chest": "peitoral",
+    "forearms": "antebraços",
+    "glutes": "glúteos",
+    "hamstrings": "posteriores da coxa",
+    "lats": "dorsais",
+    "lower back": "lombar",
+    "middle back": "meio das costas",
+    "neck": "pescoço",
+    "quadriceps": "quadríceps",
+    "shoulders": "ombros",
+    "traps": "trapézio",
+    "triceps": "tríceps"
+  },
+  "equipamento": {
+    "body only": "peso do corpo",
+    "machine": "máquina",
+    "other": "outro",
+    "foam roll": "rolo de espuma",
+    "kettlebells": "kettlebell",
+    "dumbbell": "halteres",
+    "cable": "polia",
+    "barbell": "barra",
+    "bands": "elásticos",
+    "medicine ball": "medicine ball",
+    "exercise ball": "bola suíça",
+    "e-z curl bar": "barra W",
+    "": "não informado"
+  },
+  "nivel": {
+    "beginner": "iniciante",
+    "intermediate": "intermediário",
+    "expert": "avançado"
+  },
+  "categoria": {
+    "strength": "força",
+    "stretching": "alongamento",
+    "cardio": "cardio",
+    "plyometrics": "pliométrico",
+    "powerlifting": "powerlifting",
+    "strongman": "strongman",
+    "olympic weightlifting": "levantamento olímpico"
+  }
+}

@@ -1,0 +1,39 @@
+.painel__atalho {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'titulo seta'
+    'texto seta';
+  gap: var(--espaco-1) var(--espaco-3);
+  align-items: center;
+  min-height: 72px;
+  padding: var(--espaco-4);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+}
+
+.painel__atalho:hover {
+  border-color: var(--texto-secundario);
+}
+
+.painel__titulo {
+  grid-area: titulo;
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.painel__texto {
+  grid-area: texto;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.painel__seta {
+  grid-area: seta;
+  font-size: 18px;
+  color: var(--texto-secundario);
+}

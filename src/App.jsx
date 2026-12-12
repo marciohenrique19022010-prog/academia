@@ -5,8 +5,10 @@ import LayoutApp from './layouts/LayoutApp'
 import ConfigFaltando from './pages/ConfigFaltando'
 import Conta from './pages/Conta'
 import Entrar from './pages/Entrar'
+import Exercicios from './pages/Exercicios'
 import EsqueciSenha from './pages/EsqueciSenha'
 import Mensalidades from './pages/Mensalidades'
+import Painel from './pages/Painel'
 import PaginaSimples from './pages/PaginaSimples'
 import PessoaDetalhe from './pages/PessoaDetalhe'
 import Pessoas from './pages/Pessoas'
@@ -53,21 +55,19 @@ function Rotas() {
         <Route path="/personal" element={<LayoutApp perfil="personal" />}>
           <Route index element={<PaginaSimples titulo="Alunos" />} />
           <Route path="fichas" element={<PaginaSimples titulo="Fichas" />} />
-          <Route
-            path="exercicios"
-            element={<PaginaSimples titulo="Exercícios" />}
-          />
+          <Route path="exercicios" element={<Exercicios />} />
           <Route path="conta" element={<Conta />} />
         </Route>
       </Route>
 
       <Route element={<RotaProtegida papel="admin" />}>
         <Route path="/admin" element={<LayoutApp perfil="admin" />}>
-          <Route index element={<PaginaSimples titulo="Painel" />} />
+          <Route index element={<Painel />} />
           <Route path="pessoas" element={<Pessoas />} />
           <Route path="pessoas/:id" element={<PessoaDetalhe />} />
           <Route path="planos" element={<Planos />} />
           <Route path="mensalidades" element={<Mensalidades />} />
+          <Route path="exercicios" element={<Exercicios />} />
           <Route path="conta" element={<Conta />} />
         </Route>
       </Route>
